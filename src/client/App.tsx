@@ -1,6 +1,4 @@
-import * as React from 'react';
-
-const App: React.FC = () => {
+const App = () => {
   return (
     <div className="App">
       <header className="App-header">
@@ -9,11 +7,11 @@ const App: React.FC = () => {
           href="https://reactjs.org"
           target="_blank"
           rel="noopener noreferrer">
-          Learn React
+          React
         </a>
       </header>
     </div>
   );
 };
 
-export default App;
+export default App

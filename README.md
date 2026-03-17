@@ -1,17 +1,21 @@
 # boilerplate-express-reactts
 
-## Boilerplate
+## Stack
 
-- Express TypeScript
-- React TypeScript
-- Webpack5
-- eslint
-- prettier
-- bable-loader
-  - preset : react-app
-- ts-node-dev
+- Express 5 (TypeScript)
+- React 19 (TypeScript)
+- Vite
+- ESLint 9 (Flat Config)
+- Prettier 3
 
-## TODO
+## Scripts
 
-- HTML
-- HRM
+| Command | Description |
+|---|---|
+| `pnpm dev` | Vite dev server (client) |
+| `pnpm dev:server` | Express dev server (tsx watch) |
+| `pnpm build` | Production build |
+| `pnpm start` | Start production server |
+| `pnpm lint` | Run ESLint |
+| `pnpm lint:fix` | Run ESLint with auto-fix |
+| `pnpm format` | Run Prettier |

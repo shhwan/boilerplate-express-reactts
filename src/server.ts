@@ -1,19 +1,19 @@
 import express from 'express';
 import morgan from 'morgan';
 import path from 'path';
+import { fileURLToPath } from 'url';
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = 4000;
 
-const app: express.Express = express();
-const logger = morgan('dev');
-app.use(logger);
-app.use('/static', express.static('assets'));
+const app = express();
+app.use(morgan('dev'));
+app.use(express.static(path.resolve(__dirname, '..', 'dist')));
 
-app.get('/', function (req, res) {
-  res.sendFile(path.resolve('./src', 'client', 'index.html'));
+app.get('/{*splat}', (_req, res) => {
+  res.sendFile(path.resolve(__dirname, '..', 'dist', 'index.html'));
 });
 
-const handleListening = (): void =>
+app.listen(PORT, () => {
   console.log(`Server listening on http://localhost:${PORT}`);
-
-app.listen(PORT, handleListening);
+});
